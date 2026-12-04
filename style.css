@@ -28,7 +28,10 @@ h1 { font-size: clamp(1.625rem, 4.3vw, 2.625rem); line-height: 1.14; font-weight
 }
 .authors { margin-top: 18px; font-size: 1.125rem; font-style: italic; line-height: 1.5; }
 .authors span { white-space: nowrap; }
-.authors small { color: var(--muted); font-size: .78em; font-style: normal; }
+.corresponding-author { color: #205f9c; }
+.mail-mark { font: normal 1em/1 "Segoe UI Symbol", "Apple Symbols", sans-serif; }
+.authors sup.mail-mark { margin-left: .12em; font-size: .68em; vertical-align: super; }
+.author-note { margin-top: 5px; font-size: .84rem; color: var(--muted); }
 .affiliation { margin-top: 4px; color: var(--muted); text-wrap: balance; }
 .lede { color: var(--muted); margin-top: 13px; text-align: left; text-indent: 2em; }
 h2 { font-size: clamp(1.65rem, 3.6vw, 2.5rem); line-height: 1.15; letter-spacing: -.043em; font-weight: 650; }
