@@ -218,10 +218,10 @@
         <li><span class="mask-key" style="--mask-color: #ff932b" role="img" aria-label="Orange mask"></span><span>segment the objects launched upward from the pivoting surfaces when the falling loads press down on the opposite ends</span></li>
         <li><span class="mask-key" style="--mask-color: #00cfe6" role="img" aria-label="Cyan mask"></span><span>segment the objects that drop onto the pivoting supports and lower their ends, sending the loads on the opposite ends upward</span></li>
       </ul>
-      <video id="compare" controls playsinline preload="metadata" width="1744" height="620" poster="media/lever-launch.jpg" aria-labelledby="interaction-title" aria-describedby="interaction-query interaction-caption">
-        <source src="media/lever-launch.mp4" type="video/mp4"><a href="media/lever-launch.mp4">Open the prediction comparison</a>
+      <video id="compare" controls playsinline preload="metadata" width="1744" height="620" poster="media/lever-launch.jpg?v=annotated" aria-labelledby="interaction-title" aria-describedby="interaction-query interaction-caption">
+        <source src="media/lever-launch.mp4?v=annotated" type="video/mp4"><a href="media/lever-launch.mp4?v=annotated">Open the prediction comparison</a>
       </video>
-      <p class="caption" id="interaction-caption">On each lever, a falling load <span class="mask-label">(<span class="mask-key" style="--mask-color: #00cfe6" aria-hidden="true"></span>cyan)</span> pushes one end down. The opposite end rises and launches the object resting on it <span class="mask-label">(<span class="mask-key" style="--mask-color: #ff932b" aria-hidden="true"></span>orange)</span> into the air. From left to right: ground truth, Qwen3-VL-8B, and Qwen3-VL-8B with PTMR.</p>
+      <p class="caption" id="interaction-caption">On each lever, a falling load <span class="mask-label">(<span class="mask-key" style="--mask-color: #00cfe6" aria-hidden="true"></span>cyan)</span> pushes one end down. The opposite end rises and launches the object resting on it <span class="mask-label">(<span class="mask-key" style="--mask-color: #ff932b" aria-hidden="true"></span>orange)</span> into the air. The annotated video is on the left, followed by predictions from Qwen3-VL-8B and Qwen3-VL-8B with PTMR.</p>
       <table class="expression-scores">
         <caption>All-frame J&amp;F (%) for each expression in this scene.</caption>
         <thead><tr><th scope="col">Referred target</th><th scope="col">Baseline</th><th scope="col">With PTMR</th></tr></thead>
