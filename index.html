@@ -5,18 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="PhyRef is a video object segmentation benchmark for identifying objects through physical interactions. Explore annotated videos and synchronized model predictions.">
   <title>PhyRef · Physics-centric referring video object segmentation</title>
-  <link rel="stylesheet" href="style.css?v=author-link">
+  <link rel="stylesheet" href="style.css?v=results">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="bar">
     <nav aria-label="Main navigation">
       <a class="wordmark" href="#main">PhyRef</a>
-      <div><a href="#scene-gallery">Scenes</a><a href="#dataset">Statistics</a><a href="#method">PTMR</a></div>
+      <div>
+        <a href="#scene-gallery">Scenes</a>
+        <a href="#dataset">Statistics</a>
+        <a href="#method">PTMR</a>
+        <a href="#results">Results</a>
+      </div>
     </nav>
   </header>
   <main id="main">
     <header class="intro">
+      <p class="task-label">Physics-centric referring video object segmentation</p>
       <h1>
         <span class="title-line">PhyRef: Referring to Interactive Objects</span>
         <span class="title-line">Following Specific Physics Laws in Videos</span>
@@ -235,13 +241,84 @@
           <tr><th scope="row"><span class="mask-key" style="--mask-color: #00cfe6" role="img" aria-label="Cyan mask"></span>Falling loads</th><td>6.69</td><td>98.93</td></tr>
         </tbody>
       </table>
-      <h3>PTMR results on the full PhyRef dataset</h3>
-      <table>
-        <caption>Qwen3-VL-8B with SAM 2.1 on PhyRef. Higher scores are better (%).</caption>
-        <thead><tr><th scope="col">Method</th><th scope="col">All frames<br>J&amp;F</th><th scope="col">Target present<br>J&amp;F</th><th scope="col">Localization-guided<br>J&amp;F</th></tr></thead>
-        <tbody><tr><th scope="row">Baseline</th><td>52.40</td><td>50.53</td><td>50.25</td></tr>
-          <tr><th scope="row">With PTMR</th><td><strong>54.59</strong></td><td><strong>53.10</strong></td><td><strong>52.80</strong></td></tr></tbody>
-      </table>
+    </section>
+
+    <section id="results" class="section" aria-labelledby="results-title">
+      <h2 id="results-title">Main results</h2>
+      <p class="body-copy">Qwen3-VL-8B achieves the highest all-frame J&amp;F among the nine multimodal baselines (52.40). With PTMR, its score rises to 54.59.</p>
+      <fieldset class="result-views">
+        <legend class="visually-hidden">Select an experiment</legend>
+        <input class="visually-hidden" type="radio" name="experiment" id="show-baselines" aria-controls="baseline-results" checked>
+        <label for="show-baselines">Baselines</label>
+        <input class="visually-hidden" type="radio" name="experiment" id="show-ptmr" aria-controls="ptmr-results">
+        <label for="show-ptmr">PTMR</label>
+        <input class="visually-hidden" type="radio" name="experiment" id="show-rvos" aria-controls="rvos-results">
+        <label for="show-rvos">RVOS methods</label>
+
+        <div class="result-panel" id="baseline-results">
+          <h3 id="baselines-heading">Multimodal baselines</h3>
+          <table aria-labelledby="baselines-heading">
+            <thead>
+              <tr><th scope="col">Model</th><th scope="col">All-frame<br>J&amp;F (%)</th><th scope="col">Target-present<br>J&amp;F (%)</th><th scope="col">Localization-guided<br>J&amp;F (%)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Qwen3-VL-8B</th><td><strong>52.40</strong></td><td>50.53</td><td>50.25</td></tr>
+              <tr><th scope="row">GLM-4.6V-Flash</th><td>52.32</td><td><strong>51.12</strong></td><td><strong>50.80</strong></td></tr>
+              <tr><th scope="row">Ovis2.5-9B</th><td>49.42</td><td>48.03</td><td>47.68</td></tr>
+              <tr><th scope="row">Qwen3-VL-4B-Instruct</th><td>45.00</td><td>42.96</td><td>42.63</td></tr>
+              <tr><th scope="row">Gemma 4 E4B IT</th><td>42.67</td><td>40.72</td><td>40.44</td></tr>
+              <tr><th scope="row">Qwen2.5-VL-7B-Instruct</th><td>40.08</td><td>37.92</td><td>37.62</td></tr>
+              <tr><th scope="row">LLaVA-OneVision-2-8B</th><td>38.50</td><td>35.44</td><td>34.99</td></tr>
+              <tr><th scope="row">InternVL3.5-8B</th><td>34.79</td><td>32.79</td><td>32.57</td></tr>
+              <tr><th scope="row">MiniCPM-V 4.5</th><td>25.04</td><td>23.54</td><td>23.21</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="result-panel" id="ptmr-results">
+          <h3 id="ptmr-heading">PTMR results on the full PhyRef dataset</h3>
+          <table aria-labelledby="ptmr-heading">
+            <thead>
+              <tr><th scope="col">Model</th><th scope="col">All-frame<br>J&amp;F (%)</th><th scope="col">Target-present<br>J&amp;F (%)</th><th scope="col">Localization-guided<br>J&amp;F (%)</th></tr>
+            </thead>
+            <tbody class="model-pair">
+              <tr><th scope="row">Qwen3-VL-8B</th><td>52.40</td><td>50.53</td><td>50.25</td></tr>
+              <tr><th scope="row">Qwen3-VL-8B + PTMR</th><td><strong>54.59</strong></td><td><strong>53.10</strong></td><td><strong>52.80</strong></td></tr>
+            </tbody>
+            <tbody class="model-pair">
+              <tr><th scope="row">Ovis2.5-9B</th><td>49.42</td><td>48.03</td><td>47.68</td></tr>
+              <tr><th scope="row">Ovis2.5-9B + PTMR</th><td>49.77</td><td>48.57</td><td>48.03</td></tr>
+            </tbody>
+            <tbody class="model-pair">
+              <tr><th scope="row">LLaVA-OneVision-2-8B</th><td>38.50</td><td>35.44</td><td>34.99</td></tr>
+              <tr><th scope="row">LLaVA-OneVision-2-8B + PTMR</th><td>42.72</td><td>41.52</td><td>40.74</td></tr>
+            </tbody>
+            <tbody class="model-pair">
+              <tr><th scope="row">InternVL3.5-8B</th><td>34.79</td><td>32.79</td><td>32.57</td></tr>
+              <tr><th scope="row">InternVL3.5-8B + PTMR</th><td>35.70</td><td>33.58</td><td>33.33</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="result-panel" id="rvos-results">
+          <h3 id="rvos-heading">Comparison with referring video object segmentation methods</h3>
+          <table aria-labelledby="rvos-heading">
+            <thead>
+              <tr><th scope="col">Method</th><th scope="col">All-frame<br>J&amp;F (%)</th><th scope="col">Target-present<br>J&amp;F (%)</th><th scope="col">Localization-guided<br>J&amp;F (%)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Sa2VA-8B</th><td>41.89</td><td>42.44</td><td>40.61</td></tr>
+              <tr><th scope="row">VISA</th><td>26.65</td><td>26.78</td><td>26.16</td></tr>
+              <tr><th scope="row">ReferDINO</th><td>25.36</td><td>26.65</td><td>24.95</td></tr>
+              <tr><th scope="row">SAMWISE</th><td>24.54</td><td>24.01</td><td>23.16</td></tr>
+              <tr><th scope="row">MAViS</th><td>21.92</td><td>20.16</td><td>19.62</td></tr>
+            </tbody>
+            <tbody class="reference-method">
+              <tr><th scope="row">Qwen3-VL-8B + PTMR</th><td><strong>54.59</strong></td><td><strong>53.10</strong></td><td><strong>52.80</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </fieldset>
     </section>
     <footer>
       <h2>Citation</h2>
