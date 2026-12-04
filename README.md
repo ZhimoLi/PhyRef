@@ -2,6 +2,8 @@
 
 [🌐 Project website](https://phyref.lee17eeovo.chatgpt.site) | [🤗 Dataset](https://zhimoli.github.io/PhyRef/)
 
+We plan to release the PhyRef inference and evaluation code.
+
 PhyRef is a referring video object segmentation benchmark. Given a video and an expression describing how objects behave under specific physical laws, the task is to segment every matching object in each frame.
 
 ## Dataset
