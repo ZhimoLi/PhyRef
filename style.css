@@ -84,7 +84,7 @@ dd span { font-weight: 400; letter-spacing: normal; }
 .project-links { display: flex; justify-content: center; gap: 12px; margin: 16px 0; }
 .project-links a, .citation-links a { display: inline-flex; align-items: center; gap: 6px; }
 .project-links a { padding: 5px 16px; border: 1px solid var(--line); border-radius: 5px; text-decoration: none; font-weight: 600; }
-.project-links a:hover { background: #f3f4f5; }
+.project-links a[href]:hover { background: #f3f4f5; }
 footer { padding-bottom: 45px; }
 footer h2 { margin-bottom: 10px; font-size: 1.35rem; }
 .citation-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 6px; }
