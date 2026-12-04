@@ -246,7 +246,8 @@
 
     <section id="results" class="section" aria-labelledby="results-title">
       <h2 id="results-title">Main results</h2>
-      <p class="body-copy">Qwen3-VL-8B achieves the highest all-frame J&amp;F among the nine multimodal baselines (52.40). With PTMR, its score rises to 54.59.</p>
+      <p class="body-copy">All nine multimodal baselines score lower on target-present J&amp;F than on all-frame J&amp;F, which gives full credit for a correct empty mask. Adding PTMR improves all three scores for each of the four models tested.</p>
+      <p class="body-copy">For each referring expression, target-present J&amp;F averages region overlap (J) and boundary F-score (F) over frames where at least one referred object is visible. <strong>Localization-guided J&amp;F</strong> reduces that score in proportion to the share of all frames in which the model predicts a mask while no referred object is visible. For example, 7 such frames out of 50 reduce a target-present score of 71.4 to 61.4.</p>
       <fieldset class="result-views">
         <legend class="visually-hidden">Select an experiment</legend>
         <input class="visually-hidden" type="radio" name="experiment" id="show-baselines" aria-controls="baseline-results" checked>
