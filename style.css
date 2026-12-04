@@ -109,7 +109,6 @@ tbody th { font-weight: 500; }
 .totals div + div { border-left: 1px solid var(--line); padding-left: clamp(12px, 3vw, 40px); }
 .totals .video-total { color: #205f9c; }
 .totals .expression-total { color: #0d746b; }
-.totals .instance-total { color: #75469a; }
 dt, dd span { color: var(--muted); font-size: .94rem; }
 dd { font-size: clamp(1.65rem, 3.2vw, 2.5rem); line-height: 1.3; font-weight: 600; letter-spacing: -.04em; }
 dd span { font-weight: 400; letter-spacing: normal; }
