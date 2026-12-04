@@ -15,8 +15,8 @@
       <div>
         <a href="#scene-gallery">Scenes</a>
         <a href="#dataset">Statistics</a>
-        <a href="#results">Results</a>
         <a href="#method">PTMR</a>
+        <a href="#results">Results</a>
       </div>
     </nav>
   </header>
@@ -222,6 +222,28 @@
       <p class="body-copy">19,017 expressions refer to a single object. The remaining 4,301 (18.44%) identify two or more objects that share a physical role or outcome. When an expression refers to multiple objects, their masks are combined into one target mask per frame.</p>
     </section>
 
+    <section id="method" class="section">
+      <h2>Patchwise Temporal-Mean Reference</h2>
+      <p class="body-copy">PTMR forms a reference by blending the features at each patch location with their temporal mean. At each generation step, it contrasts the model&rsquo;s predictions from the original video features with those from the reference.</p>
+      <h3 id="interaction-title">Lever launch</h3>
+      <video id="compare" controls playsinline preload="metadata" width="1744" height="620" poster="media/lever-launch.jpg?v=annotated" aria-labelledby="interaction-title" aria-describedby="interaction-caption interaction-query">
+        <source src="media/lever-launch.mp4?v=annotated" type="video/mp4"><a href="media/lever-launch.mp4?v=annotated">Open the prediction comparison</a>
+      </video>
+      <p class="caption" id="interaction-caption">From left to right, the panels show the annotated video, the Qwen3-VL-8B baseline, and Qwen3-VL-8B with PTMR. The falling loads <span class="mask-label">(<span class="mask-key" style="--mask-color: #00cfe6" aria-hidden="true"></span>cyan)</span> push down on the levers, launching the objects <span class="mask-label">(<span class="mask-key" style="--mask-color: #ff932b" aria-hidden="true"></span>orange)</span> from the opposite ends.</p>
+      <ul class="hero-legend" id="interaction-query">
+        <li><span class="mask-key" style="--mask-color: #ff932b" role="img" aria-label="Orange mask"></span><span>segment the objects launched upward from the pivoting surfaces when the falling loads press down on the opposite ends</span></li>
+        <li><span class="mask-key" style="--mask-color: #00cfe6" role="img" aria-label="Cyan mask"></span><span>segment the objects that drop onto the pivoting supports and lower their ends, sending the loads on the opposite ends upward</span></li>
+      </ul>
+      <table class="expression-scores">
+        <caption>All-frame J&amp;F (%) for each expression in this scene.</caption>
+        <thead><tr><th scope="col">Referred target</th><th scope="col">Baseline</th><th scope="col">With PTMR</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="mask-key" style="--mask-color: #ff932b" role="img" aria-label="Orange mask"></span>Launched objects</th><td>21.34</td><td>92.00</td></tr>
+          <tr><th scope="row"><span class="mask-key" style="--mask-color: #00cfe6" role="img" aria-label="Cyan mask"></span>Falling loads</th><td>6.69</td><td>98.93</td></tr>
+        </tbody>
+      </table>
+    </section>
+
     <section id="results" class="section" aria-labelledby="results-title">
       <h2 id="results-title">Main results</h2>
       <p class="body-copy">Localization-guided J&amp;F measures segmentation quality on visible targets and penalizes false detections when no referred object is visible.</p>
@@ -299,28 +321,6 @@
           </table>
         </div>
       </fieldset>
-    </section>
-
-    <section id="method" class="section">
-      <h2>Patchwise Temporal-Mean Reference</h2>
-      <p class="body-copy">PTMR forms a reference by blending the features at each patch location with their temporal mean. At each generation step, it contrasts the model&rsquo;s predictions from the original video features with those from the reference.</p>
-      <h3 id="interaction-title">Lever launch</h3>
-      <video id="compare" controls playsinline preload="metadata" width="1744" height="620" poster="media/lever-launch.jpg?v=annotated" aria-labelledby="interaction-title" aria-describedby="interaction-caption interaction-query">
-        <source src="media/lever-launch.mp4?v=annotated" type="video/mp4"><a href="media/lever-launch.mp4?v=annotated">Open the prediction comparison</a>
-      </video>
-      <p class="caption" id="interaction-caption">From left to right, the panels show the annotated video, the Qwen3-VL-8B baseline, and Qwen3-VL-8B with PTMR. The falling loads <span class="mask-label">(<span class="mask-key" style="--mask-color: #00cfe6" aria-hidden="true"></span>cyan)</span> push down on the levers, launching the objects <span class="mask-label">(<span class="mask-key" style="--mask-color: #ff932b" aria-hidden="true"></span>orange)</span> from the opposite ends.</p>
-      <ul class="hero-legend" id="interaction-query">
-        <li><span class="mask-key" style="--mask-color: #ff932b" role="img" aria-label="Orange mask"></span><span>segment the objects launched upward from the pivoting surfaces when the falling loads press down on the opposite ends</span></li>
-        <li><span class="mask-key" style="--mask-color: #00cfe6" role="img" aria-label="Cyan mask"></span><span>segment the objects that drop onto the pivoting supports and lower their ends, sending the loads on the opposite ends upward</span></li>
-      </ul>
-      <table class="expression-scores">
-        <caption>All-frame J&amp;F (%) for each expression in this scene.</caption>
-        <thead><tr><th scope="col">Referred target</th><th scope="col">Baseline</th><th scope="col">With PTMR</th></tr></thead>
-        <tbody>
-          <tr><th scope="row"><span class="mask-key" style="--mask-color: #ff932b" role="img" aria-label="Orange mask"></span>Launched objects</th><td>21.34</td><td>92.00</td></tr>
-          <tr><th scope="row"><span class="mask-key" style="--mask-color: #00cfe6" role="img" aria-label="Cyan mask"></span>Falling loads</th><td>6.69</td><td>98.93</td></tr>
-        </tbody>
-      </table>
     </section>
     <footer id="citation">
       <h2>Citation</h2>
