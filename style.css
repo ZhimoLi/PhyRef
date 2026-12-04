@@ -120,6 +120,7 @@ dd span { font-weight: 400; letter-spacing: normal; }
 footer { padding-bottom: 45px; }
 footer h2 { margin-bottom: 10px; font-size: 1.35rem; }
 .citation-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 6px; }
+.citation-bibtex { margin: 14px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 5px; background: #f6f7f8; font-size: .85rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 @media(max-width: 640px) {
   .scene-toolbar { gap: 4px 14px; margin: 14px 0 12px; }
   .scene-picker-field { flex-basis: 100%; }
