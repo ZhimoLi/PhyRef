@@ -258,7 +258,7 @@
 
         <div class="result-panel" id="baseline-results">
           <h3 id="baselines-heading">Multimodal baselines</h3>
-          <table aria-labelledby="baselines-heading">
+          <table aria-labelledby="baselines-heading" aria-describedby="baseline-masks">
             <thead>
               <tr><th scope="col">Model</th><th scope="col">All-frame<br>J&amp;F (%)</th><th scope="col">Target-present<br>J&amp;F (%)</th><th scope="col">Localization-guided<br>J&amp;F (%)</th></tr>
             </thead>
@@ -274,6 +274,7 @@
               <tr><th scope="row">MiniCPM-V 4.5</th><td>25.04</td><td>23.54</td><td>23.21</td></tr>
             </tbody>
           </table>
+          <p class="caption" id="baseline-masks">SAM 2.1 Large uses each model&rsquo;s predicted bounding boxes to segment the referred objects throughout the video.</p>
         </div>
 
         <div class="result-panel" id="ptmr-results">
