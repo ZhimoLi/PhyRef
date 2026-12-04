@@ -37,7 +37,7 @@ h1 { font-size: clamp(1.625rem, 4.3vw, 2.625rem); line-height: 1.14; font-weight
 .authors sup.mail-mark { margin-left: .12em; font-size: .68em; vertical-align: super; }
 .author-note { margin-top: 5px; font-size: .84rem; color: var(--muted); }
 .affiliation { margin-top: 4px; color: var(--muted); text-wrap: balance; }
-.lede { color: var(--muted); margin-top: 13px; text-align: left; text-indent: 2em; }
+.lede { color: var(--muted); margin-top: 13px; text-align: left; text-indent: 2em; scroll-margin-top: 68px; }
 h2 { font-size: clamp(1.65rem, 3.6vw, 2.5rem); line-height: 1.15; letter-spacing: -.043em; font-weight: 650; }
 h3, .hero h2 { font-size: clamp(1.25rem, 2.2vw, 1.65rem); line-height: 1.2; letter-spacing: -.025em; font-weight: 640; }
 .hero { max-width: 720px; margin: 0 auto; }
@@ -137,4 +137,9 @@ footer h2 { margin-bottom: 10px; font-size: 1.35rem; }
   .totals { display: block; padding: 0; }
   .totals div, .totals div + div { display: flex; align-items: baseline; justify-content: space-between; border: 0; padding: 11px 0; }
   .totals div + div { border-top: 1px solid var(--line); }
+}
+@media (max-width: 360px) {
+  nav { width: calc(100% - 16px); }
+  nav div { gap: 7px; }
+  nav div a { font-size: .875rem; }
 }
