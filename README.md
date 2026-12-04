@@ -1,6 +1,6 @@
 # PhyRef: Referring to Interactive Objects Following Specific Physics Laws in Videos
 
-[🌐 Project website](https://phyref.lee17eeovo.chatgpt.site) | [🤗 Dataset](https://huggingface.co/datasets/lee17ee/PhyRef)
+[🌐 Project website](https://phyref.lee17eeovo.chatgpt.site) | [🤗 Dataset](https://zhimoli.github.io/PhyRef/)
 
 PhyRef is a referring video object segmentation benchmark. Given a video and an expression describing how objects behave under specific physical laws, the task is to segment every matching object in each frame.
 
