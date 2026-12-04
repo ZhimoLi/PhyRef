@@ -21,9 +21,15 @@ nav a:hover { text-decoration: underline; }
 .skip { position: absolute; top: -5rem; background: white; padding: .5em; }
 .skip:focus { top: .5rem; }
 .intro { text-align: center; padding: clamp(30px, 4vw, 55px) 0 clamp(26px, 3vw, 42px); }
-h1, h2, h3, .title, blockquote, p, dl, dd { margin: 0; }
-h1 { font-size: clamp(3.7rem, 7vw, 6rem); line-height: 1; font-weight: 720; letter-spacing: -.065em; }
-.title { margin: 14px auto 0; max-width: 820px; font-size: clamp(1.45rem, 3.2vw, 2.35rem); line-height: 1.16; letter-spacing: -.032em; font-weight: 500; text-wrap: balance; }
+h1, h2, h3, blockquote, p, dl, dd { margin: 0; }
+h1 { font-size: clamp(1.625rem, 4.3vw, 2.625rem); line-height: 1.14; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
+@media (min-width: 641px) {
+  .title-line { display: block; }
+}
+.authors { margin-top: 18px; font-size: 1.125rem; font-style: italic; line-height: 1.5; }
+.authors span { white-space: nowrap; }
+.authors small { color: var(--muted); font-size: .78em; font-style: normal; }
+.affiliation { margin-top: 4px; color: var(--muted); text-wrap: balance; }
 .lede { color: var(--muted); margin-top: 13px; text-align: left; text-indent: 2em; }
 h2 { font-size: clamp(1.65rem, 3.6vw, 2.5rem); line-height: 1.15; letter-spacing: -.043em; font-weight: 650; }
 h3, .hero h2 { font-size: clamp(1.25rem, 2.2vw, 1.65rem); line-height: 1.2; letter-spacing: -.025em; font-weight: 640; }
